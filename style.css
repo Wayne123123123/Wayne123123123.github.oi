@@ -302,7 +302,8 @@ a {
   margin: 0 0 18px 0;
   font-size: 15px;
   color: var(--text-muted);
-  max-width: 640px;
+  max-width: 900px;
+  line-height: 1.7;
 }
 
 .hero-meta {
@@ -310,6 +311,7 @@ a {
   flex-wrap: wrap;
   gap: 14px;
   margin-bottom: 18px;
+  align-items: center;
 }
 
 .meta-item {
@@ -341,6 +343,10 @@ a {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+}
+
+.hero-meta .hero-actions {
+  margin-left: auto;
 }
 
 .btn {

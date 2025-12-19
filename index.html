@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -23,7 +23,6 @@
           <a href="#solution">Solution</a>
           <a href="#architecture">Architecture</a>
           <a href="#implementation">Implementation</a>
-          <a href="#demo">Demo</a>
         </nav>
       </div>
     </header>
@@ -38,29 +37,24 @@
               Discovery through Reasoning and Knowledge Graph Integration
             </h1>
             <p class="hero-subtitle">
-              KDRA 是一个面向科研场景的知识驱动研究智能体，通过自动抽取论文结构化要素、
-              构建轻量知识图谱并进行多步推理，从被动问答升级为主动分析与研究洞察生成。
-              The agent proactively synthesizes findings across papers and
-              highlights methods, datasets, metrics, and research gaps.
+              KDRA (Knowledge-Driven Research Agent) is an intelligent research assistant designed specifically for scientific research scenarios. Unlike traditional literature management tools that focus solely on storage and citation, KDRA transforms the research workflow by automatically extracting structured elements from academic papers—including methods, datasets, metrics, contributions, and limitations—constructing a lightweight knowledge graph that visualizes relationships between papers, concepts, and methodologies, and performing multi-step reasoning to enable a transition from passive question answering to proactive analysis and the generation of actionable research insights. The agent proactively synthesizes findings across multiple papers, highlights key methodological differences, performance comparisons, and research gaps, providing researchers with a comprehensive and structured overview of their field of interest. Through its interactive visualization interface and comparative reasoning capabilities, KDRA empowers researchers to discover hidden patterns, identify trends, and accelerate scientific discovery.
             </p>
             <div class="hero-meta">
               <div class="meta-item">
-                <span class="meta-label">Course / 课程</span>
+                <span class="meta-label">Course</span>
                 <span class="meta-value">IERG5050 Course Project</span>
               </div>
               <div class="meta-item">
-                <span class="meta-label">Team / 成员</span>
+                <span class="meta-label">Team</span>
                 <span class="meta-value">
                   YOU JIAWEI (1155252314), WEI ZIJUN (1155244573)
                 </span>
               </div>
               <div class="meta-item">
-                <span class="meta-label">Date / 日期</span>
+                <span class="meta-label">Date</span>
                 <span class="meta-value">Dec 21, 2025</span>
               </div>
-            </div>
-            <div class="hero-actions">
-              <a href="#demo" class="btn primary">View Demo / 查看演示</a>
+              
             </div>
           </div>
         </div>
@@ -70,48 +64,48 @@
       <section id="motivation" class="section">
         <div class="container">
           <div class="section-header">
-            <h2>Motivation / 项目动机</h2>
+            <h2>Motivation</h2>
             <p class="section-subtitle">
-              当前大多数基于大语言模型（LLM）的研究助手系统仍然停留在被动响应模式，缺乏深度的分析能力。
+              Most existing research assistant systems based on large language models (LLMs) still operate in a passive response mode and lack deep analytical capabilities.
             </p>
           </div>
           <div class="grid grid-2">
             <div class="card">
-              <h3>Research Background / 研究背景</h3>
+              <h3>Research Background</h3>
               <p>
-                传统的文献管理工具（如Zotero、Mendeley）主要关注文献的存储和引用，而新兴的AI助手（如ChatPDF、Elicit）虽然能够进行文本摘要和问答，但在以下方面存在明显不足：
+                Traditional literature management tools (such as Zotero and Mendeley) mainly focus on document storage and citation management, while emerging AI assistants (such as ChatPDF and Elicit), although capable of text summarization and question answering, still exhibit clear limitations in the following aspects:
               </p>
               <ul class="clean-list">
-                <li>· <span class="highlight-keyword">缺乏结构化提取</span>：无法系统性地提取论文中的<span class="highlight-important">方法、数据集、指标</span>等关键要素</li>
-                <li>· <span class="highlight-keyword">缺乏比较分析</span>：无法自动对比多篇论文的方法论差异、性能优劣和<span class="highlight-important">研究空白</span></li>
-                <li>· <span class="highlight-keyword">缺乏知识关联</span>：无法构建论文之间的概念关联，难以发现<span class="highlight-important">研究趋势和演化路径</span></li>
-                <li>· <span class="highlight-keyword">缺乏可追溯性</span>：提取的信息无法追溯到原文的具体段落，难以验证准确性</li>
+                <li>· <span class="highlight-keyword">Lack of Structured Extraction</span>: Unable to systematically extract key elements such as <span class="highlight-important">methods, datasets, and metrics</span> from papers</li>
+                <li>· <span class="highlight-keyword">Lack of Comparative Analysis</span>: Unable to automatically compare methodological differences, performance trade-offs, and <span class="highlight-important">research gaps</span> across multiple papers</li>
+                <li>· <span class="highlight-keyword">Lack of Knowledge Association</span>: Unable to construct conceptual relationships between papers, making it difficult to discover <span class="highlight-important">research trends and evolutionary paths</span></li>
+                <li>· <span class="highlight-keyword">Lack of Traceability</span>: Extracted information cannot be traced back to specific paragraphs in the original text, making it difficult to verify accuracy</li>
               </ul>
             </div>
             <div class="card">
-              <h3>Project Goals / 项目目标</h3>
+              <h3>Project Goals</h3>
               <p>
-                本项目旨在开发一个<span class="highlight-keyword">知识驱动的研究智能体</span>（<span class="highlight-important">Knowledge-Driven Research Agent, KDRA</span>），将传统的被动摘要转变为<span class="highlight-keyword">主动推理和结构化知识综合</span>。该系统能够：
+                This project aims to develop a <span class="highlight-keyword">Knowledge-Driven Research Agent</span> (<span class="highlight-important">KDRA</span>), transforming traditional passive summarization into <span class="highlight-keyword">proactive reasoning and structured knowledge synthesis</span>. The system is capable of:
               </p>
               <ul class="clean-list">
-                <li>· <span class="highlight-keyword">自主提取</span>学术论文中的关键要素（<span class="highlight-important">方法、数据集、指标、贡献、局限性</span>）</li>
-                <li>· <span class="highlight-keyword">自动生成</span>多篇论文的对比表格和综合分析</li>
-                <li>· <span class="highlight-keyword">识别研究空白</span>和趋势，为科研探索提供更智能、更具可操作性的支持工具</li>
-                <li>· <span class="highlight-keyword">构建知识图谱</span>，可视化论文、方法、数据集、概念之间的关联关系</li>
-                <li>· <span class="highlight-keyword">提供交互式界面</span>，支持用户查询和探索</li>
+                <li>· <span class="highlight-keyword">Autonomous Extraction</span> of key elements from academic papers (<span class="highlight-important">methods, datasets, metrics, contributions, limitations</span>)</li>
+                <li>· <span class="highlight-keyword">Automatic Generation</span> of comparative tables and comprehensive analysis across multiple papers</li>
+                <li>· <span class="highlight-keyword">Identification of Research Gaps</span> and trends, providing more intelligent and actionable support tools for scientific exploration</li>
+                <li>· <span class="highlight-keyword">Knowledge Graph Construction</span>, visualizing relationships between papers, methods, datasets, and concepts</li>
+                <li>· <span class="highlight-keyword">Interactive Interface</span>, supporting user queries and exploration</li>
               </ul>
             </div>
           </div>
           <div class="card" style="margin-top: 20px;">
-            <h3>Project Value / 项目价值</h3>
+            <h3>Project Value</h3>
             <div class="grid grid-2" style="margin-top: 10px;">
               <div>
-                <p><span class="highlight-keyword">1. 提升研究效率</span>：<span class="highlight-important">自动化文献分析流程</span>，将研究人员从繁琐的信息提取工作中解放出来</p>
-                <p><span class="highlight-keyword">2. 增强分析深度</span>：通过<span class="highlight-important">结构化提取和比较推理</span>，提供比简单摘要更深入的洞察</p>
+                <p><span class="highlight-keyword">1. Enhanced Research Efficiency</span>: <span class="highlight-important">Automated literature analysis workflow</span> that liberates researchers from tedious information extraction tasks</p>
+                <p><span class="highlight-keyword">2. Deeper Analytical Insights</span>: Through <span class="highlight-important">structured extraction and comparative reasoning</span>, providing insights deeper than simple summaries</p>
               </div>
               <div>
-                <p><span class="highlight-keyword">3. 支持知识发现</span>：通过<span class="highlight-important">知识图谱可视化</span>，帮助研究者发现隐藏的研究模式和趋势</p>
-                <p><span class="highlight-keyword">4. 保证可追溯性</span>：所有提取的信息都关联到原文证据，确保分析结果的可信度</p>
+                <p><span class="highlight-keyword">3. Knowledge Discovery Support</span>: Through <span class="highlight-important">knowledge graph visualization</span>, helping researchers discover hidden research patterns and trends</p>
+                <p><span class="highlight-keyword">4. Guaranteed Traceability</span>: All extracted information is linked to original evidence, ensuring the credibility of analysis results</p>
               </div>
             </div>
           </div>
@@ -122,29 +116,29 @@
       <section id="problem" class="section section-alt">
         <div class="container">
           <div class="section-header">
-            <h2>Problem Definition / 问题定义</h2>
+            <h2>Problem Definition</h2>
             <p class="section-subtitle">
-              在学术研究过程中，研究者面临信息提取碎片化、跨论文比较复杂、知识关联缺失等关键挑战。
+              In the academic research process, researchers face key challenges including fragmented information extraction, complex cross-paper comparisons, and lack of knowledge associations.
             </p>
           </div>
           <div class="grid grid-2">
             <div class="card">
-              <h3>Core Problems / 核心问题</h3>
+              <h3>Core Problems</h3>
               <ul class="clean-list">
-                <li>· <span class="highlight-keyword">问题1：信息提取的碎片化</span><br />论文中的关键信息（<span class="highlight-important">方法、数据集、指标</span>）分散在不同章节，手动提取耗时且容易遗漏，缺乏统一的结构化表示。</li>
-                <li>· <span class="highlight-keyword">问题2：跨论文比较的复杂性</span><br />不同论文使用不同的术语和表述方式，难以系统性地对比<span class="highlight-important">方法差异和性能优劣</span>，缺乏自动化的对比分析工具。</li>
-                <li>· <span class="highlight-keyword">问题3：知识关联的缺失</span><br />无法直观地看到论文、方法、数据集之间的关联，难以发现研究领域的<span class="highlight-important">演化趋势</span>，缺乏概念层面的知识整合。</li>
-                <li>· <span class="highlight-keyword">问题4：查询和探索的局限性</span><br />现有工具主要支持关键词搜索，无法进行<span class="highlight-important">语义查询</span>，无法基于提取的结构化信息进行推理式问答。</li>
+                <li>· <span class="highlight-keyword">Problem 1: Fragmented Information Extraction</span><br />Key information in papers (<span class="highlight-important">methods, datasets, metrics</span>) is scattered across different sections. Manual extraction is time-consuming and error-prone, lacking unified structured representation.</li>
+                <li>· <span class="highlight-keyword">Problem 2: Complexity of Cross-Paper Comparison</span><br />Different papers use different terminologies and expressions, making it difficult to systematically compare <span class="highlight-important">methodological differences and performance trade-offs</span>, lacking automated comparative analysis tools.</li>
+                <li>· <span class="highlight-keyword">Problem 3: Lack of Knowledge Association</span><br />Unable to visually see relationships between papers, methods, and datasets, making it difficult to discover <span class="highlight-important">evolutionary trends</span> in research fields, lacking concept-level knowledge integration.</li>
+                <li>· <span class="highlight-keyword">Problem 4: Limitations in Query and Exploration</span><br />Existing tools mainly support keyword search, unable to perform <span class="highlight-important">semantic queries</span>, and cannot conduct reasoning-based Q&A using extracted structured information.</li>
               </ul>
             </div>
             <div class="card">
-              <h3>System Requirements / 系统功能需求</h3>
+              <h3>System Requirements</h3>
               <ul class="clean-list">
-                <li>· <span class="highlight-keyword">功能1：语义检索与论文获取</span><br />支持从本地文件系统加载论文（<span class="highlight-important">PDF、TXT、MD格式</span>），支持从<span class="highlight-important">arXiv</span>等外部源检索和下载相关论文，基于<span class="highlight-important">向量相似度</span>的语义检索。</li>
-                <li>· <span class="highlight-keyword">功能2：结构化信息提取</span><br />从每篇论文中提取<span class="highlight-important">方法、数据集、指标、贡献、局限性、概念</span>等结构化信息，所有提取的信息必须符合预定义的<span class="highlight-important">JSON Schema</span>，每个提取项必须关联到原文的证据片段。</li>
-                <li>· <span class="highlight-keyword">功能3：比较推理与分析</span><br />对多篇论文的提取结果进行跨论文比较，识别<span class="highlight-important">方法论差异、性能优劣、研究趋势</span>，生成结构化的比较洞察。</li>
-                <li>· <span class="highlight-keyword">功能4：知识图谱构建</span><br />构建轻量级知识图谱，包含<span class="highlight-important">Paper、Method、Dataset、Metric、Concept</span>等节点类型，定义节点之间的边关系（<span class="highlight-important">USES、EVALUATED_ON、REPORTS、RELATED_TO</span>）。</li>
-                <li>· <span class="highlight-keyword">功能5：交互式可视化</span><br />提供<span class="highlight-important">Streamlit-based</span>的Web界面，支持论文搜索、知识图谱可视化、对比表格、问答界面、数据浏览等功能。</li>
+                <li>· <span class="highlight-keyword">Requirement 1: Semantic Retrieval and Paper Acquisition</span><br />Support loading papers from local file systems (<span class="highlight-important">PDF, TXT, MD formats</span>), support retrieval and download from external sources such as <span class="highlight-important">arXiv</span>, semantic retrieval based on <span class="highlight-important">vector similarity</span>.</li>
+                <li>· <span class="highlight-keyword">Requirement 2: Structured Information Extraction</span><br />Extract structured information from each paper including <span class="highlight-important">methods, datasets, metrics, contributions, limitations, concepts</span>. All extracted information must conform to predefined <span class="highlight-important">JSON Schema</span>, and each extraction item must be linked to evidence spans in the original text.</li>
+                <li>· <span class="highlight-keyword">Requirement 3: Comparative Reasoning and Analysis</span><br />Perform cross-paper comparison of extraction results from multiple papers, identify <span class="highlight-important">methodological differences, performance trade-offs, research trends</span>, and generate structured comparative insights.</li>
+                <li>· <span class="highlight-keyword">Requirement 4: Knowledge Graph Construction</span><br />Build lightweight knowledge graphs containing node types such as <span class="highlight-important">Paper, Method, Dataset, Metric, Concept</span>, define edge relationships between nodes (<span class="highlight-important">USES, EVALUATED_ON, REPORTS, RELATED_TO</span>).</li>
+                <li>· <span class="highlight-keyword">Requirement 5: Interactive Visualization</span><br />Provide <span class="highlight-important">Streamlit-based</span> web interface supporting paper search, knowledge graph visualization, comparative tables, Q&A interface, data browsing, and other functions.</li>
               </ul>
             </div>
           </div>
@@ -155,100 +149,100 @@
       <section id="solution" class="section">
         <div class="container">
           <div class="section-header">
-            <h2>Solution Approach / 解决方案方法</h2>
+            <h2>Solution Approach</h2>
             <p class="section-subtitle">
-              KDRA系统采用线性到图谱的混合管道架构，将整个处理流程分为多个独立的阶段，每个阶段负责特定的任务。
+              The KDRA system adopts a linear-to-graph hybrid pipeline architecture, dividing the entire processing workflow into multiple independent stages, each responsible for specific tasks.
             </p>
           </div>
           <div class="card">
-            <h3>Overall Architecture / 整体架构设计</h3>
+            <h3>Overall Architecture</h3>
             <p>
-              系统采用<span class="highlight-keyword">线性到图谱的混合管道架构</span>（<span class="highlight-important">Linear-to-Graph Hybrid Pipeline</span>），处理流程包括：
+              The system adopts a <span class="highlight-keyword">Linear-to-Graph Hybrid Pipeline</span> architecture, with processing workflow including:
             </p>
             <div class="pipeline-container">
-              <div class="pipeline-input">用户输入（主题/论文文件）</div>
+              <div class="pipeline-input">User Input (Topic/Paper Files)</div>
               <div class="pipeline-arrow"></div>
               <div class="pipeline-step">
                 <div class="pipeline-step-number">1</div>
                 <div class="pipeline-step-content">
-                  <div class="pipeline-step-title">语义检索 (Semantic Retrieval)</div>
-                  <div class="pipeline-step-desc">基于向量相似度的论文检索与召回</div>
+                  <div class="pipeline-step-title">Semantic Retrieval</div>
+                  <div class="pipeline-step-desc">Paper retrieval and recall based on vector similarity</div>
                 </div>
               </div>
               <div class="pipeline-arrow"></div>
               <div class="pipeline-step">
                 <div class="pipeline-step-number">2</div>
                 <div class="pipeline-step-content">
-                  <div class="pipeline-step-title">论文分块与分组 (Paper Chunking)</div>
-                  <div class="pipeline-step-desc">将论文文本分割成语义上有意义的块</div>
+                  <div class="pipeline-step-title">Paper Chunking</div>
+                  <div class="pipeline-step-desc">Split paper text into semantically meaningful chunks</div>
                 </div>
               </div>
               <div class="pipeline-arrow"></div>
               <div class="pipeline-step">
                 <div class="pipeline-step-number">3</div>
                 <div class="pipeline-step-content">
-                  <div class="pipeline-step-title">LLM结构化提取 (Structured Extraction)</div>
-                  <div class="pipeline-step-desc">提取方法、数据集、指标等结构化信息</div>
+                  <div class="pipeline-step-title">LLM Structured Extraction</div>
+                  <div class="pipeline-step-desc">Extract structured information including methods, datasets, metrics</div>
                 </div>
               </div>
               <div class="pipeline-arrow"></div>
               <div class="pipeline-step">
                 <div class="pipeline-step-number">4</div>
                 <div class="pipeline-step-content">
-                  <div class="pipeline-step-title">本体/概念对齐 (Ontology Alignment)</div>
-                  <div class="pipeline-step-desc">与外部本体（ACM CCS、OpenAlex）对齐</div>
+                  <div class="pipeline-step-title">Ontology Alignment</div>
+                  <div class="pipeline-step-desc">Align with external ontologies (ACM CCS, OpenAlex)</div>
                 </div>
               </div>
               <div class="pipeline-arrow"></div>
               <div class="pipeline-step">
                 <div class="pipeline-step-number">5</div>
                 <div class="pipeline-step-content">
-                  <div class="pipeline-step-title">比较推理 (Comparative Reasoning)</div>
-                  <div class="pipeline-step-desc">跨论文比较分析，生成研究洞察</div>
+                  <div class="pipeline-step-title">Comparative Reasoning</div>
+                  <div class="pipeline-step-desc">Cross-paper comparative analysis, generating research insights</div>
                 </div>
               </div>
               <div class="pipeline-arrow"></div>
               <div class="pipeline-step">
                 <div class="pipeline-step-number">6</div>
                 <div class="pipeline-step-content">
-                  <div class="pipeline-step-title">知识图谱构建 (Knowledge Graph Construction)</div>
-                  <div class="pipeline-step-desc">构建包含节点和边的轻量级知识图谱</div>
+                  <div class="pipeline-step-title">Knowledge Graph Construction</div>
+                  <div class="pipeline-step-desc">Build lightweight knowledge graph with nodes and edges</div>
                 </div>
               </div>
               <div class="pipeline-arrow"></div>
               <div class="pipeline-step">
                 <div class="pipeline-step-number">7</div>
                 <div class="pipeline-step-content">
-                  <div class="pipeline-step-title">交互式可视化 (Interactive Visualization)</div>
-                  <div class="pipeline-step-desc">Streamlit界面展示对比表格、图谱和趋势</div>
+                  <div class="pipeline-step-title">Interactive Visualization</div>
+                  <div class="pipeline-step-desc">Streamlit interface displaying comparative tables, graphs, and trends</div>
                 </div>
               </div>
               <div class="pipeline-arrow"></div>
-              <div class="pipeline-output">结构化知识输出</div>
+              <div class="pipeline-output">Structured Knowledge Output</div>
             </div>
           </div>
           <div class="grid grid-2" style="margin-top: 20px;">
             <div class="card">
-              <h3>Core Modules / 核心模块</h3>
+              <h3>Core Modules</h3>
               <ul class="clean-list">
-                <li>· <span class="highlight-keyword">数据摄入模块</span>：从多种格式加载论文（<span class="highlight-important">PDF、TXT、MD</span>），将论文文本分割成语义上有意义的块（<span class="highlight-important">chunks</span>）</li>
-                <li>· <span class="highlight-keyword">检索模块</span>：对查询和文本块进行<span class="highlight-important">向量嵌入</span>，执行向量相似度搜索，返回<span class="highlight-important">Top-K</span>最相关的块</li>
-                <li>· <span class="highlight-keyword">Schema定义模块</span>：定义所有提取内容必须遵循的严格<span class="highlight-important">Schema</span>，确保数据的一致性和可序列化性</li>
-                <li>· <span class="highlight-keyword">推理与提取模块</span>：使用<span class="highlight-important">LLM</span>从论文块中提取结构化信息，强制执行Schema合规性，执行自我验证</li>
-                <li>· <span class="highlight-keyword">比较推理模块</span>：对多篇论文的提取结果进行比较，生成对比表格和跨论文洞察，识别<span class="highlight-important">研究空白和趋势</span></li>
-                <li>· <span class="highlight-keyword">知识图谱模块</span>：从结构化提取结果构建知识图谱，合并多个子图，支持<span class="highlight-important">JSON格式</span>的轻量级图谱存储</li>
-                <li>· <span class="highlight-keyword">可视化模块</span>：提供交互式Web界面（基于<span class="highlight-important">Streamlit</span>），展示对比表格、趋势图、知识图谱可视化</li>
+                <li>· <span class="highlight-keyword">Data Ingestion Module</span>: Load papers from multiple formats (<span class="highlight-important">PDF, TXT, MD</span>), split paper text into semantically meaningful <span class="highlight-important">chunks</span></li>
+                <li>· <span class="highlight-keyword">Retrieval Module</span>: Perform <span class="highlight-important">vector embedding</span> on queries and text chunks, execute vector similarity search, return <span class="highlight-important">Top-K</span> most relevant chunks</li>
+                <li>· <span class="highlight-keyword">Schema Definition Module</span>: Define strict <span class="highlight-important">Schema</span> that all extracted content must follow, ensuring data consistency and serializability</li>
+                <li>· <span class="highlight-keyword">Reasoning and Extraction Module</span>: Use <span class="highlight-important">LLM</span> to extract structured information from paper chunks, enforce Schema compliance, perform self-verification</li>
+                <li>· <span class="highlight-keyword">Comparative Reasoning Module</span>: Compare extraction results from multiple papers, generate comparative tables and cross-paper insights, identify <span class="highlight-important">research gaps and trends</span></li>
+                <li>· <span class="highlight-keyword">Knowledge Graph Module</span>: Build knowledge graphs from structured extraction results, merge multiple subgraphs, support lightweight graph storage in <span class="highlight-important">JSON format</span></li>
+                <li>· <span class="highlight-keyword">Visualization Module</span>: Provide interactive web interface (based on <span class="highlight-important">Streamlit</span>), display comparative tables, trend charts, knowledge graph visualizations</li>
               </ul>
             </div>
             <div class="card">
-              <h3>Key Techniques / 关键技术</h3>
+              <h3>Key Techniques</h3>
               <ul class="clean-list">
-                <li>· <span class="highlight-keyword">多步骤提取流程</span>：<span class="highlight-important">聚合（Aggregation）→ 草稿提取（Draft Extraction）→ 验证（Verification）→ 验证（Validation）</span></li>
-                <li>· <span class="highlight-keyword">向量检索</span>：使用<span class="highlight-important">OpenAI的text-embedding-3-small模型</span>生成嵌入向量，使用<span class="highlight-important">余弦相似度</span>计算查询与块之间的相似度</li>
-                <li>· <span class="highlight-keyword">节点ID规范化</span>：使用确定性ID生成方法，格式为<span class="highlight-important">{type}:{normalized_name}</span>，处理大小写、标点符号、空格等</li>
-                <li>· <span class="highlight-keyword">图谱合并</span>：使用字典去重节点（基于ID），使用集合去重边（基于<span class="highlight-important">(source, target, relation)三元组</span>）</li>
-                <li>· <span class="highlight-keyword">离线模式</span>：完整的<span class="highlight-important">Dummy组件</span>实现，包括DummyExtractor、DummyComparator、MockReasoningEngine、MockRetriever，无需API即可演示</li>
-                <li>· <span class="highlight-keyword">配置管理</span>：支持<span class="highlight-important">llm_config.yaml文件、环境变量、运行时参数</span>等多种配置方式</li>
+                <li>· <span class="highlight-keyword">Multi-step Extraction Pipeline</span>: <span class="highlight-important">Aggregation → Draft Extraction → Verification → Validation</span></li>
+                <li>· <span class="highlight-keyword">Vector Retrieval</span>: Use <span class="highlight-important">OpenAI's text-embedding-3-small model</span> to generate embedding vectors, use <span class="highlight-important">cosine similarity</span> to calculate similarity between queries and chunks</li>
+                <li>· <span class="highlight-keyword">Node ID Normalization</span>: Use deterministic ID generation method with format <span class="highlight-important">{type}:{normalized_name}</span>, handling case, punctuation, spaces, etc.</li>
+                <li>· <span class="highlight-keyword">Graph Merging</span>: Use dictionaries to deduplicate nodes (based on ID), use sets to deduplicate edges (based on <span class="highlight-important">(source, target, relation) triplets</span>)</li>
+                <li>· <span class="highlight-keyword">Offline Mode</span>: Complete <span class="highlight-important">Dummy component</span> implementation including DummyExtractor, DummyComparator, MockReasoningEngine, MockRetriever, enabling demonstration without API</li>
+                <li>· <span class="highlight-keyword">Configuration Management</span>: Support multiple configuration methods including <span class="highlight-important">llm_config.yaml files, environment variables, runtime parameters</span></li>
               </ul>
             </div>
           </div>
@@ -259,30 +253,27 @@
       <section id="architecture" class="section section-alt">
         <div class="container">
           <div class="section-header">
-            <h2>System Architecture / 系统架构</h2>
+            <h2>System Architecture</h2>
             <p class="section-subtitle">
-              展示系统的整体架构、模块划分以及组件之间的交互关系。
+              Demonstrating the overall system architecture, module division, and interaction relationships between components.
             </p>
           </div>
           <div class="card">
-            <h3>Architecture Diagram / 架构图</h3>
-            <div class="arch-placeholder">
-              <span>在这里插入 KDRA 系统架构图（例如 PNG/SVG），展示 Retrieval、Reasoning、KG 与 UI 之间的关系。</span>
-            </div>
+            <h3>Architecture Diagram</h3>
             <p>
-              整体架构从前到后依次包括：用户界面（Streamlit）、智能体编排层、语义检索模块（向量数据库）、多步 LLM 推理模块、知识图谱/本体对齐层以及外部学术数据源（如 OpenAlex、ACM CCS）。
-              用户请求首先到达前端界面，由智能体编排逻辑触发检索与抽取；抽取后的结构化结果被写入知识图谱，最终由可视化组件读取并以表格、图表和图谱形式展示给用户。
+              The overall architecture from front to back includes: user interface (Streamlit), agent orchestration layer, semantic retrieval module (vector database), multi-step LLM reasoning module, knowledge graph/ontology alignment layer, and external academic data sources (such as OpenAlex, ACM CCS).
+              User requests first arrive at the frontend interface, triggering retrieval and extraction through agent orchestration logic; structured results after extraction are written to the knowledge graph, and finally read by visualization components and displayed to users in the form of tables, charts, and graphs.
             </p>
           </div>
           <div class="grid grid-2" style="margin-top: 20px;">
             <div class="card">
-              <h3>Data Flow Architecture / 数据流架构</h3>
+              <h3>Data Flow Architecture</h3>
               <div class="pipeline-container" style="margin-top: 12px;">
                 <div class="pipeline-step">
                   <div class="pipeline-step-number" style="background: linear-gradient(135deg, #22d3ee, #4f46e5);">I</div>
                   <div class="pipeline-step-content">
                     <div class="pipeline-step-title">PaperIngestor</div>
-                    <div class="pipeline-step-desc">加载PDF/TXT/MD，文本分块</div>
+                    <div class="pipeline-step-desc">Load PDF/TXT/MD, text chunking</div>
                   </div>
                 </div>
                 <div class="pipeline-arrow"></div>
@@ -290,7 +281,7 @@
                   <div class="pipeline-step-number" style="background: linear-gradient(135deg, #22d3ee, #4f46e5);">II</div>
                   <div class="pipeline-step-content">
                     <div class="pipeline-step-title">VectorRetriever</div>
-                    <div class="pipeline-step-desc">向量嵌入，语义检索</div>
+                    <div class="pipeline-step-desc">Vector embedding, semantic retrieval</div>
                   </div>
                 </div>
                 <div class="pipeline-arrow"></div>
@@ -298,7 +289,7 @@
                   <div class="pipeline-step-number" style="background: linear-gradient(135deg, #22d3ee, #4f46e5);">III</div>
                   <div class="pipeline-step-content">
                     <div class="pipeline-step-title">PaperExtractor</div>
-                    <div class="pipeline-step-desc">LLM提取，Schema验证</div>
+                    <div class="pipeline-step-desc">LLM extraction, Schema validation</div>
                   </div>
                 </div>
                 <div class="pipeline-arrow"></div>
@@ -306,7 +297,7 @@
                   <div class="pipeline-step-number" style="background: linear-gradient(135deg, #22d3ee, #4f46e5);">IV</div>
                   <div class="pipeline-step-content">
                     <div class="pipeline-step-title">GraphBuilder</div>
-                    <div class="pipeline-step-desc">构建子图，合并图谱</div>
+                    <div class="pipeline-step-desc">Build subgraphs, merge graphs</div>
                   </div>
                 </div>
                 <div class="pipeline-arrow"></div>
@@ -314,7 +305,7 @@
                   <div class="pipeline-step-number" style="background: linear-gradient(135deg, #22d3ee, #4f46e5);">V</div>
                   <div class="pipeline-step-content">
                     <div class="pipeline-step-title">ComparativeAnalyst</div>
-                    <div class="pipeline-step-desc">比较分析，生成洞察</div>
+                    <div class="pipeline-step-desc">Comparative analysis, generate insights</div>
                   </div>
                 </div>
                 <div class="pipeline-arrow"></div>
@@ -322,15 +313,15 @@
                   <div class="pipeline-step-number" style="background: linear-gradient(135deg, #22d3ee, #4f46e5);">VI</div>
                   <div class="pipeline-step-content">
                     <div class="pipeline-step-title">Streamlit App</div>
-                    <div class="pipeline-step-desc">可视化展示，交互查询</div>
+                    <div class="pipeline-step-desc">Visualization display, interactive queries</div>
                   </div>
                 </div>
               </div>
             </div>
             <div class="card">
-              <h3>Component Dependencies / 组件依赖关系</h3>
+              <h3>Component Dependencies</h3>
               <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">
-                系统采用模块化设计，各组件通过清晰的依赖关系协同工作，支持灵活替换和扩展。
+                The system adopts a modular design, with components working together through clear dependency relationships, supporting flexible replacement and extension.
               </p>
               <div style="margin-top: 12px;">
                 <div class="dependency-item">
@@ -338,7 +329,7 @@
                   <div class="dependency-arrow">→</div>
                   <div class="dependency-deps">
                     <span class="highlight-important">Orchestrator</span>
-                    <span class="dependency-desc">（编排器，协调整个流程）</span>
+                    <span class="dependency-desc">(Orchestrator, coordinates entire workflow)</span>
                   </div>
                 </div>
                 <div class="dependency-item">
@@ -346,7 +337,7 @@
                   <div class="dependency-arrow">→</div>
                   <div class="dependency-deps">
                     <span class="highlight-important">SimpleTextChunker</span>
-                    <span class="dependency-desc">（文本分块策略）</span>
+                    <span class="dependency-desc">(Text chunking strategy)</span>
                   </div>
                 </div>
                 <div class="dependency-item">
@@ -354,7 +345,7 @@
                   <div class="dependency-arrow">→</div>
                   <div class="dependency-deps">
                     <span class="highlight-important">OpenAIEngine</span>
-                    <span class="dependency-desc">（用于生成嵌入向量）</span>
+                    <span class="dependency-desc">(For generating embedding vectors)</span>
                   </div>
                 </div>
                 <div class="dependency-item">
@@ -362,7 +353,7 @@
                   <div class="dependency-arrow">→</div>
                   <div class="dependency-deps">
                     <span class="highlight-important">OpenAIEngine</span> / <span class="highlight-important">MockReasoningEngine</span>
-                    <span class="dependency-desc">（支持真实LLM或离线模式）</span>
+                    <span class="dependency-desc">(Supports real LLM or offline mode)</span>
                   </div>
                 </div>
                 <div class="dependency-item">
@@ -370,7 +361,7 @@
                   <div class="dependency-arrow">→</div>
                   <div class="dependency-deps">
                     <span class="highlight-important">OpenAIEngine</span> / <span class="highlight-important">MockReasoningEngine</span>
-                    <span class="dependency-desc">（执行跨论文比较分析）</span>
+                    <span class="dependency-desc">(Performs cross-paper comparative analysis)</span>
                   </div>
                 </div>
                 <div class="dependency-item">
@@ -378,7 +369,7 @@
                   <div class="dependency-arrow">→</div>
                   <div class="dependency-deps">
                     <span class="highlight-important">Normalizer</span>
-                    <span class="dependency-desc">（概念规范化与对齐）</span>
+                    <span class="dependency-desc">(Concept normalization and alignment)</span>
                   </div>
                 </div>
                 <div class="dependency-item">
@@ -386,29 +377,29 @@
                   <div class="dependency-arrow">→</div>
                   <div class="dependency-deps">
                     <span class="highlight-important">OpenAIEngine</span> / <span class="highlight-important">MockReasoningEngine</span>
-                    <span class="dependency-desc">（用于RAG问答功能）</span>
+                    <span class="dependency-desc">(For RAG Q&A functionality)</span>
                   </div>
                 </div>
               </div>
             </div>
           </div>
           <div class="card" style="margin-top: 20px;">
-            <h3>Execution Modes / 执行模式</h3>
+            <h3>Execution Modes</h3>
             <div class="grid grid-2" style="margin-top: 10px;">
               <div>
-                <p><strong>Dummy模式（离线模式）</strong>：</p>
+                <p><strong>Dummy Mode (Offline Mode)</strong>:</p>
                 <ul class="clean-list">
-                  <li>· 使用MockReasoningEngine、DummyExtractor、DummyComparator、MockRetriever</li>
-                  <li>· 基于启发式规则生成模拟结果</li>
-                  <li>· 无需LLM API，适合演示和测试</li>
+                  <li>· Uses MockReasoningEngine, DummyExtractor, DummyComparator, MockRetriever</li>
+                  <li>· Generates simulated results based on heuristic rules</li>
+                  <li>· No LLM API required, suitable for demonstrations and testing</li>
                 </ul>
               </div>
               <div>
-                <p><strong>Real模式（LLM模式）</strong>：</p>
+                <p><strong>Real Mode (LLM Mode)</strong>:</p>
                 <ul class="clean-list">
-                  <li>· 使用真实的LLM引擎（OpenAI兼容）</li>
-                  <li>· 支持从llm_config.yaml或环境变量读取配置</li>
-                  <li>· 可接入OpenAI、DeepSeek等API</li>
+                  <li>· Uses real LLM engine (OpenAI compatible)</li>
+                  <li>· Supports reading configuration from llm_config.yaml or environment variables</li>
+                  <li>· Can connect to OpenAI, DeepSeek and other APIs</li>
                 </ul>
               </div>
             </div>
@@ -420,101 +411,64 @@
       <section id="implementation" class="section">
         <div class="container">
           <div class="section-header">
-            <h2>Implementation Details / 实施细节</h2>
+            <h2>Implementation Details</h2>
             <p class="section-subtitle">
-              从工程实现角度介绍 KDRA 是如何将检索、推理、知识图谱与可视化整合到一个统一的智能体系统中。
+              From an engineering implementation perspective, introducing how KDRA integrates retrieval, reasoning, knowledge graphs, and visualization into a unified agent system.
             </p>
           </div>
           <div class="grid grid-3">
             <div class="card">
-              <h3>Tech Stack / 技术栈</h3>
+              <h3>Tech Stack</h3>
               <ul class="clean-list">
-                <li>· <span class="highlight-keyword">编程语言</span>：<span class="highlight-important">Python 3.9+</span></li>
-                <li>· <span class="highlight-keyword">核心框架</span>：<span class="highlight-important">pydantic≥2.0.0</span>（Schema定义和数据验证）、<span class="highlight-important">openai≥1.0.0</span>（LLM API调用和嵌入向量生成）、<span class="highlight-important">pypdf≥3.0.0</span>（PDF文件解析）、<span class="highlight-important">pyyaml≥6.0</span>（配置文件解析）</li>
-                <li>· <span class="highlight-keyword">可视化</span>：<span class="highlight-important">streamlit</span>（Web界面框架）、<span class="highlight-important">graphviz</span>（知识图谱可视化）、<span class="highlight-important">pandas</span>（数据处理和表格展示）</li>
-                <li>· <span class="highlight-keyword">外部依赖</span>：<span class="highlight-important">arxiv</span>（arXiv论文检索和下载）、<span class="highlight-important">numpy</span>（向量计算）</li>
+                <li>· <span class="highlight-keyword">Programming Language</span>: <span class="highlight-important">Python 3.12</span></li>
+                <li>· <span class="highlight-keyword">Core Frameworks</span>: <span class="highlight-important">pydantic≥2.0.0</span> (Schema definition and data validation), <span class="highlight-important">openai≥1.0.0</span> (LLM API calls and embedding vector generation), <span class="highlight-important">pypdf≥3.0.0</span> (PDF file parsing), <span class="highlight-important">pyyaml≥6.0</span> (configuration file parsing)</li>
+                <li>· <span class="highlight-keyword">Visualization</span>: <span class="highlight-important">streamlit</span> (Web interface framework), <span class="highlight-important">graphviz</span> (knowledge graph visualization), <span class="highlight-important">pandas</span> (data processing and table display)</li>
+                <li>· <span class="highlight-keyword">External Dependencies</span>: <span class="highlight-important">arxiv</span> (arXiv paper retrieval and download), <span class="highlight-important">numpy</span> (vector computation)</li>
               </ul>
             </div>
             <div class="card">
-              <h3>Key Implementation Details / 关键实现细节</h3>
+              <h3>Key Implementation Details</h3>
               <ul class="clean-list">
-                <li>· <span class="highlight-keyword">多步骤提取流程</span>：<span class="highlight-important">聚合（合并多个块）→ 草稿提取（初步识别关键实体）→ 验证（自我纠正）→ 验证和解析（Schema强制执行）</span></li>
-                <li>· <span class="highlight-keyword">向量检索实现</span>：使用<span class="highlight-important">OpenAI的嵌入模型</span>，索引阶段为所有块生成嵌入向量，检索阶段计算<span class="highlight-important">余弦相似度</span>，返回Top-K最相关的块</li>
-                <li>· <span class="highlight-keyword">知识图谱构建算法</span>：节点创建（<span class="highlight-important">Paper、Method、Dataset、Concept、Metric</span>），边创建（<span class="highlight-important">USES、EVALUATED_ON、RELATED_TO、REPORTS</span>等关系），图谱合并（使用字典和集合去重）</li>
-                <li>· <span class="highlight-keyword">离线模式实现</span>：完整的<span class="highlight-important">Dummy组件</span>（DummyExtractor、DummyComparator、MockReasoningEngine、MockRetriever），使得系统可以在没有LLM API的情况下完整运行</li>
+                <li>· <span class="highlight-keyword">Multi-step Extraction Pipeline</span>: <span class="highlight-important">Aggregation (merge multiple chunks) → Draft Extraction (initial identification of key entities) → Verification (self-correction) → Validation and Parsing (Schema enforcement)</span></li>
+                <li>· <span class="highlight-keyword">Vector Retrieval Implementation</span>: Use <span class="highlight-important">OpenAI's embedding model</span>, generate embedding vectors for all chunks during indexing phase, calculate <span class="highlight-important">cosine similarity</span> during retrieval phase, return Top-K most relevant chunks</li>
+                <li>· <span class="highlight-keyword">Knowledge Graph Construction Algorithm</span>: Node creation (<span class="highlight-important">Paper, Method, Dataset, Concept, Metric</span>), edge creation (<span class="highlight-important">USES, EVALUATED_ON, RELATED_TO, REPORTS</span> relationships), graph merging (using dictionaries and sets for deduplication)</li>
+                <li>· <span class="highlight-keyword">Offline Mode Implementation</span>: Complete <span class="highlight-important">Dummy component</span> (DummyExtractor, DummyComparator, MockReasoningEngine, MockRetriever), enabling the system to run completely without LLM API</li>
               </ul>
             </div>
             <div class="card">
-              <h3>Output Formats / 输出格式</h3>
+              <h3>Output Formats</h3>
               <ul class="clean-list">
-                <li>· <span class="highlight-keyword">extractions.json</span>：包含每篇论文的提取结果（<span class="highlight-important">methods、datasets、metrics、claims、limitations、concepts</span>）</li>
-                <li>· <span class="highlight-keyword">knowledge_graph.json</span>：包含节点（<span class="highlight-important">nodes</span>）和边（<span class="highlight-important">edges</span>）的完整图谱结构</li>
-                <li>· <span class="highlight-keyword">insights.json</span>：包含比较洞察（<span class="highlight-important">topic、papers_involved、insight_text、category</span>）</li>
+                <li>· <span class="highlight-keyword">extractions.json</span>: Contains extraction results for each paper (<span class="highlight-important">methods, datasets, metrics, claims, limitations, concepts</span>)</li>
+                <li>· <span class="highlight-keyword">knowledge_graph.json</span>: Contains complete graph structure with <span class="highlight-important">nodes</span> and <span class="highlight-important">edges</span></li>
+                <li>· <span class="highlight-keyword">insights.json</span>: Contains comparative insights (<span class="highlight-important">topic, papers_involved, insight_text, category</span>)</li>
               </ul>
             </div>
           </div>
           <div class="grid grid-2" style="margin-top: 20px;">
             <div class="card">
-              <h3>Error Handling & Resilience / 错误处理与容错</h3>
+              <h3>Error Handling & Resilience</h3>
               <ul class="clean-list">
-                <li>· 文件加载错误：捕获FileNotFoundError和PDF解析错误</li>
-                <li>· JSON解析错误：清理Markdown格式，提取JSON对象</li>
-                <li>· Schema验证错误：使用Pydantic的验证机制，提供详细错误信息</li>
-                <li>· API调用错误：捕获异常并回退到Mock引擎</li>
-                <li>· 图谱渲染错误：检查Graphviz安装，提供友好的错误提示</li>
+                <li>· File loading errors: Catch FileNotFoundError and PDF parsing errors</li>
+                <li>· JSON parsing errors: Clean Markdown format, extract JSON objects</li>
+                <li>· Schema validation errors: Use Pydantic's validation mechanism, provide detailed error information</li>
+                <li>· API call errors: Catch exceptions and fall back to Mock engine</li>
+                <li>· Graph rendering errors: Check Graphviz installation, provide friendly error prompts</li>
               </ul>
             </div>
             <div class="card">
-              <h3>Performance Optimization / 性能优化</h3>
+              <h3>Performance Optimization</h3>
               <ul class="clean-list">
-                <li>· 向量检索：使用NumPy进行高效的向量计算</li>
-                <li>· 文本截断：限制上下文窗口大小（10000字符）以避免超出LLM限制</li>
-                <li>· 图谱简化：限制概念-概念边的数量，避免图过于复杂</li>
-                <li>· 批量处理：支持批量索引和检索（未来可优化为真正的批处理）</li>
+                <li>· Vector retrieval: Use NumPy for efficient vector computation</li>
+                <li>· Text truncation: Limit context window size (10000 characters) to avoid exceeding LLM limits</li>
+                <li>· Graph simplification: Limit the number of concept-concept edges to avoid overly complex graphs</li>
+                <li>· Batch processing: Support batch indexing and retrieval (can be optimized to true batch processing in the future)</li>
               </ul>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Demo -->
-      <section id="demo" class="section section-alt">
-        <div class="container">
-          <div class="section-header">
-            <h2>Demo / 系统演示</h2>
-            <p class="section-subtitle">
-              按要求提供「开发服务/应用的演示」或「直接访问已实现服务」的入口。
-            </p>
-          </div>
-          <div class="card" style="margin-bottom: 20px;">
-            <h3>Expected Outcomes / 预期成果</h3>
-            <ul class="clean-list">
-              <li>· <strong>交互式演示</strong>：用户输入一个主题（例如"synthetic data privacy"），系统返回结构化对比、知识图谱和研究洞察</li>
-              <li>· <strong>演示视频</strong>：25分钟视频展示推理流程和可视化界面</li>
-              <li>· <strong>项目文档</strong>：包含动机、架构和实现细节的完整报告和网页</li>
-            </ul>
-          </div>
-          <div class="card">
-            <h3>Video Presentation / 视频展示</h3>
-           </div>
-            <div style="margin-top: 24px;">
-              <p style="margin-bottom: 12px; font-size: 14px; color: var(--text-muted);">
-                视频内嵌：
-              </p>
-              <div class="iframe-wrapper">
-                <!-- 将 src 替换为你的嵌入式视频链接，如 YouTube embed URL -->
-                <iframe
-                  src=""
-                  title="Project Presentation Video"
-                  loading="lazy"
-                  allowfullscreen
-                ></iframe>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
+      
       <!-- Footer -->
       <footer class="site-footer">
         <div class="container footer-inner">
